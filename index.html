@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XII TKJ PUTRA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+        header {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; /* Agar responsif di layar kecil */
+        }
+        .header-left, .header-right {
+            flex: 0 0 auto;
+            width: 100px; /* Ukuran logo, sesuaikan jika perlu */
+        }
+        .header-left img, .header-right img {
+            width: 100%;
+            height: auto;
+            max-width: 100px; /* Maksimal lebar logo */
+            border-radius: 8px; /* Opsional, untuk estetika */
+        }
+        .header-center {
+            flex: 1;
+            text-align: center;
+        }
+        .header-center h1 {
+            margin: 0;
+        }
+        .header-center p {
+            margin: 5px 0 0 0;
+        }
+        /* Responsif: Sembunyikan logo di layar kecil jika perlu */
+        @media (max-width: 768px) {
+            .header-left, .header-right {
+                display: none; /* Atau gunakan width: 50px; untuk memperkecil */
+            }
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        .gallery img:hover {
+            transform: scale(1.05);
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.9);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal img {
+            max-width: 90%;
+            max-height: 90%;
+        }
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 35px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #333;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-left">
+            <!-- Ganti src dengan URL logo sekolah Anda -->
+            <img src="asment/logo_smk-removebg-preview.png" alt="Logo Sekolah">
+        </div>
+        <div class="header-center">
+            <h1>Galery XII TKJ PUTRA</h1>
+            <p>WELCOME TO CLAS XII TKJ PUTRA</p>
+        </div>
+        <div class="header-right">
+            <!-- Ganti src dengan URL logo kelas Anda -->
+            <img src="asment/logo untuk yg hitam (2).jpg" alt="Logo Kelas">
+        </div>
+    </header>
+
+    <div class="gallery">
+        <!-- Ganti src dengan URL atau path gambar Anda -->
+        <img src="asment/20251111_115243.jpg" alt="Foto Kegiatan 1" onclick="openModal(this)">
+        <img src="asment/20251111_115155.jpg" alt="Foto Kegiatan 2" onclick="openModal(this)">
+        <img src="asment/20251111_122852 - Copy.jpg" alt="Foto Kegiatan 3" onclick="openModal(this)">
+        <img src="asment/20251111_122852.jpg" alt="Foto Kegiatan 4" onclick="openModal(this)">
+        <img src="asment/Gambar WhatsApp 2025-02-09 pukul 00.58.21_dd6d2494.jpg" alt="Foto Kegiatan 5" onclick="openModal(this)">
+        <img src="asment/Gambar WhatsApp 2025-10-21 pukul 18.42.01_54a1a123.jpg" alt="Foto Kegiatan 6" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2025-11-20 at 09.18.33.jpeg" alt="Foto Kegiatan 1" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2025-11-20 at 09.18.34.jpeg" alt="Foto Kegiatan 2" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2025-11-20 at 09.18.35.jpeg" alt="Foto Kegiatan 3" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2025-11-20 at 09.18.36.jpeg" alt="Foto Kegiatan 4" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.53.12.jpeg" alt="Foto Kegiatan 5" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.53.17.jpeg" alt="Foto Kegiatan 6" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.53.25.jpeg" alt="Foto Kegiatan 1" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.53.24.jpeg" alt="Foto Kegiatan 2" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.53.27.jpeg" alt="Foto Kegiatan 3" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.54.41.jpeg" alt="Foto Kegiatan 4" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.54.56.jpeg" alt="Foto Kegiatan 5" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.55.02.jpeg" alt="Foto Kegiatan 6" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.55.10.jpeg" alt="Foto Kegiatan 1" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.55.18.jpeg" alt="Foto Kegiatan 2" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.55.19.jpeg" alt="Foto Kegiatan 3" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.55.27.jpeg" alt="Foto Kegiatan 4" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.55.28.jpeg" alt="Foto Kegiatan 5" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.55.34.jpeg" alt="Foto Kegiatan 6" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.55.35.jpeg" alt="Foto Kegiatan 1" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.55.36.jpeg" alt="Foto Kegiatan 2" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.55.46.jpeg" alt="Foto Kegiatan 3" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.55.47.jpeg" alt="Foto Kegiatan 4" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.55.51.jpeg" alt="Foto Kegiatan 5" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.55.53.jpeg" alt="Foto Kegiatan 6" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.56.09.jpeg" alt="Foto Kegiatan 1" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.56.10.jpeg" alt="Foto Kegiatan 2" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.56.11.jpeg" alt="Foto Kegiatan 3" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.56.12.jpeg" alt="Foto Kegiatan 4" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.56.14.jpeg" alt="Foto Kegiatan 5" onclick="openModal(this)">
+        <img src="asment/WhatsApp Image 2026-02-09 at 20.56.21.jpeg" alt="Foto Kegiatan 6" onclick="openModal(this)">
+        <!-- Tambahkan lebih banyak gambar sesuai kebutuhan -->
+    </div>
+
+    <div id="modal" class="modal">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <img id="modalImg" src="" alt="">
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Galeri Kelas. Dibuat dengan cinta.</p>
+    </footer>
+
+    <script>
+        function openModal(img) {
+            const modal = document.getElementById('modal');
+            const modalImg = document.getElementById('modalImg');
+            modal.style.display = 'flex';
+            modalImg.src = img.src;
+        }
+
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
